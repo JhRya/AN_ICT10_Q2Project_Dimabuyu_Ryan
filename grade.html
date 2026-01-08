@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Verde University</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body{
+        padding-top:72px;
+        margin:0;
+        background:#f5f7f5;
+        font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+        color:#1f2a1f;
+    }
+    .grade-card{
+        width:100%;
+        max-width:650px;
+        margin:75px auto 40px;
+        background-color:#ffffff;
+        border-radius:16px;
+        padding:30px;
+        box-shadow:0 12px 30px rgba(0,0,0,0.08);
+        border:1px solid #e2ebe5;
+    }
+
+    .nb-navbar{
+        background:linear-gradient(90deg,#0b8e3d,#3fa241);
+        padding:10px 0;
+        position:fixed;
+        top:0;left:0;right:0;
+        z-index:1000;
+    }
+
+    .navcontainer{ 
+        width:100%;
+        padding:0 60px; 
+    }
+
+    .navbar-brand{
+        color:#fff!important;
+        font-weight:800;
+        font-size:18px;
+        letter-spacing:.2px;
+    }
+
+    .navbar-nav .nav-link{
+        color:#fff!important;
+        font-weight:700;
+        padding:8px 14px;
+        border-radius:999px;
+        opacity:.95;
+        transition:background .2s, opacity .2s, transform .2s;
+    }
+
+    .navbar-nav .nav-link:hover{
+        background:rgba(255,255,255,.18);
+        opacity:1;
+        transform:translateY(-1px);
+    }
+    .grade-card {
+        width: 100%;
+        max-width: 650px;
+        background-color: #ffffff;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2ebe5;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        color: #2f4d37;
+        margin-bottom: 10px;
+    }
+
+    p.subtitle {
+        text-align: center;
+        color: #5f7a68;
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    .row1 {
+        display: flex;
+        align-items: center;
+        margin-bottom: 14px;
+        gap: 12px;
+    }
+
+    .row1 label {
+        flex: 0 0 30%;
+        padding: 10px;
+        background-color: #f3f7f4;
+        border: 1px solid #d9e4dd;
+        color: #3c5c48;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .row1 input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #d3ded6;
+        font-size: 1rem;
+        background-color: #ffffff;
+        transition: 0.2s ease;
+    }
+
+    .row1 input:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.25);
+        background-color: #ffffff;
+    }
+
+    .btn-green {
+        width: 100%;
+        background-color: #4caf50;
+        border: none;
+        padding: 13px;
+        border-radius: 999px;
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        transition: 0.2s;
+    }
+
+    .btn-green:hover {
+        background-color: #3d8d41;
+        transform: translateY(-1px);
+    }
+
+    #result {
+        background-color: #f6faf7;
+        border-radius: 10px;
+        padding: 15px;
+        border: 1px solid #dbe7df;
+        margin-top: 20px;
+        white-space: pre-line;
+        font-size: 1rem;
+        color: #2e4636;
+    }
+    .result{
+        padding: 5px;
+        font-size: 15px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
+    .nameborder {
+        background: linear-gradient(90deg, #007728, #009c38);
+        padding: 10px 14px;
+        display: inline-block;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        width: 100%;
+    }
+
+    .nameinput {
+        color: #e5ffe8;
+        font-size: 18px;
+        font-weight: 600;
+        margin-right: 6px;
+        letter-spacing: 0.5px;
+    }
+
+    .name {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+
+    .output-label {
+        font-weight: 800;
+        color: #000000;
+    }
+
+    .output-value {
+        font-weight: 200;
+        color: #000000;
+    }
+
+    .remark {
+        font-weight: 800;
+        color: #000000;
+
+    }
+    #result {
+        line-height: 1.45;
+       white-space: pre-line;
+        font-size: 17px;
+    }   
+    footer{
+        text-align:center;
+        padding:40px;
+        font-size:13px;
+        color:#6a7a6a;
+    }
+    </style>
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark nb-navbar">
+    <div class="container-fluid navcontainer">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="fa-solid fa-school"></i>
+        <span>De Verde University</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="grade.html">Grade Calculator</a></li>
+          <li class="nav-item"><a class="nav-link" href="clubs.html">Clubs</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="grade-card">
+        <h1 class="text-center mb-3">Student Grade Calculator</h1>
+        <p class="text-center text-muted mb-4" style="font-size: 0.9rem;">
+            Enter your name and grades, then click the button to see your GWA.
+        </p>
+
+        <div class="row1">
+            <label>First Name</label>
+            <input type="text" id="Firstname" placeholder="Input first name here">
+        </div>
+
+        <div class="row1">
+            <label>Last Name</label>
+            <input type="text" id="Lastname" placeholder="Input last name here">
+        </div>
+
+        <h4 class="mt-3 mb-2">Enter your grades:</h4>
+
+        <div class="row">
+            <div class="col-12 col-sm-6">
+                <div class="row1">
+                    <label>Science</label>
+                    <input type="number" id="science" min="0" max="100">
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="row1">
+                    <label>Math</label>
+                    <input type="number" id="math" min="0" max="100">
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="row1">
+                    <label>English</label>
+                    <input type="number" id="english" min="0" max="100">
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="row1">
+                    <label>Filipino</label>
+                    <input type="number" id="filipino" min="0" max="100">
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="row1">
+                    <label>ICT</label>
+                    <input type="number" id="ict" min="0" max="100">
+                </div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="row1">
+                    <label>PE</label>
+                    <input type="number" id="pe" min="0" max="100">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-green mt-3" py-click="calculate_gwa">
+            CALCULATE GWA
+        </button>
+        <p class="result" id="result" class="mt-4 p-3 border rounded"></p>
+    </div>
+
+    <py-script src="grade.py"></py-script>
+    
+<footer>
+© 2026 De Verde University. All rights reserved.
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Verde University</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body{
+        padding-top:72px;
+        margin:0;
+        background:#f5f7f5;
+        font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+        color:#1f2a1f;
+    }
+
+    .nb-navbar{
+        background:linear-gradient(90deg,#0b8e3d,#3fa241);
+        padding:10px 0;
+        position:fixed;
+        top:0; left:0; right:0;
+        z-index:1000;
+    }
+
+    .navcontainer{ width:100%; padding:0 60px; }
+
+    .navbar-brand{
+        color:#fff !important;
+        font-weight:800;
+        font-size:18px;
+        letter-spacing:.2px;
+    }
+
+    .navbar-nav .nav-link{
+        color:#fff !important;
+        font-weight:700;
+        padding:8px 14px;
+        border-radius:999px;
+        opacity:.95;
+        transition:background .2s ease, opacity .2s ease, transform .2s ease;
+    }
+
+    .navbar-nav .nav-link:hover{
+        background:rgba(255,255,255,.18);
+        opacity:1;
+        transform:translateY(-1px);
+    }
+
+    .banner{
+      color:#fff;
+      text-align:center;
+      padding:150px 60px 120px;
+      background:
+          linear-gradient(rgba(0, 0, 5, 0.5), rgba(0, 0, 5, 0.5)),
+          url("banner2.jpg") center 70% / cover no-repeat;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .banner-inner{
+        max-width:980px;
+        margin:0 auto;
+        position:relative;
+        z-index:1;
+    }
+
+    .banner h1{
+        font-size:56px;
+        font-weight:900;
+        margin-bottom:12px;
+        letter-spacing:.3px;
+        text-shadow:0 10px 25px rgba(0,0,0,.18);
+    }
+
+    .banner p{
+        font-size:15px;
+        opacity:.95;
+        max-width:680px;
+        margin:0 auto 22px;
+    }
+
+    .banner-actions{
+        display:flex; 
+        gap:12px; 
+        justify-content:center; 
+        flex-wrap:wrap; 
+    }
+
+    .banner-btn{
+        padding:12px 18px;
+        border-radius:999px;
+        font-weight:800;
+        font-size:13px;
+        text-decoration:none;
+        transition:transform .15s, filter .15s;
+    }
+
+    .banner-btn.primary{
+        background:#fff; 
+        color:#0b8e3d; 
+        box-shadow:0 14px 30px rgba(0,0,0,.18); 
+    }
+    .banner-btn.secondary{
+        border:2px solid rgba(255,255,255,.65);
+        color:#fff;
+        background:rgba(255,255,255,.08);
+    }
+
+    .banner-btn:hover{
+        transform:translateY(-2px);
+        filter:brightness(1.03);
+    }
+
+    .about{
+        background:#eef3ef;
+        padding:80px 60px 90px;
+    }
+
+    .about-title{
+        text-align:center;
+        font-size:24px;
+        font-weight:900;
+        margin-bottom:42px;
+    }
+
+    .about-underline{
+        width:70px;
+        height:4px;
+        background:#0b8e3d;
+        margin:10px auto 0;
+        border-radius:999px;
+    }
+
+    .about-card{
+        background:#fff;
+        border-radius:16px;
+        padding:34px;
+        box-shadow:0 16px 35px rgba(0,0,0,.08);
+    }
+
+    .about-grid{
+        display:grid;
+        grid-template-columns: 1.05fr 1.25fr;
+        gap:32px;
+        align-items:center;
+    }
+
+    .about-text{
+        max-width: 520px;
+    }
+
+    .about-text p{
+        font-size:14px;
+        color:#4a5a4a;
+        line-height:1.75;
+        margin:0 0 14px;
+    }
+
+    .about-image{
+        width:100%;
+        height:320px;
+        border-radius:14px;
+        overflow:hidden;
+        box-shadow:0 18px 40px rgba(0,0,0,.12);
+    }
+
+    .about-image img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        object-position:center;
+    }
+
+    .btn-read{
+        background:#0b8e3d;
+        color:#fff;
+        padding:11px 18px;
+        border-radius:10px;
+        font-size:12px;
+        font-weight:900;
+        text-decoration:none;
+        box-shadow:0 12px 22px rgba(11,142,61,.22);
+    }
+
+    @media(max-width:1000px){
+    .banner h1{ font-size:40px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .about{ padding:60px 20px; }
+    .navcontainer{ padding:0 20px; }
+    .banner{ padding:120px 20px 90px; }
+    .about-image{ height:260px; }
+    }
+    footer{
+        text-align:center;
+        padding:40px;
+        font-size:13px;
+        color:#6a7a6a;
+    }
+    </style>
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark nb-navbar">
+    <div class="container-fluid navcontainer">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="fa-solid fa-school"></i>
+        <span>De Verde University</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="grade.html">Grade Calculator</a></li>
+          <li class="nav-item"><a class="nav-link" href="clubs.html">Clubs</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="banner">
+    <div class="banner-inner">
+      <h1>Welcome to De Verde University</h1>
+      <p>Excellence in Education Since 2025</p>
+
+      <div class="banner-actions">
+        <a class="banner-btn primary" href="clubs.html">Explore Programs</a>
+        <a class="banner-btn secondary" href="more.html">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-title">
+      About Our School
+      <div class="about-underline"></div>
+    </div>
+
+    <div class="about-card">
+      <div class="about-grid">
+        <div class="about-text">
+          <p>De Verde University is a modern private institution committed to shaping future leaders through academic excellence, character formation, and community engagement. Guided by strong values and a student-centered learning environment, the university provides quality programs that encourage critical thinking, creativity, and social responsibility.</p>
+          <p>Situated in a vibrant green campus, De Verde University fosters a culture where students are inspired to grow not only intellectually, but also morally and socially. Through innovative teaching, active campus life, and holistic development programs, the university prepares its learners to meet the challenges of an ever-changing world with confidence and purpose.</p>
+          <a class="btn-read" href="more.html">Read More</a>
+        </div>
+
+        <div class="about-image">
+          <img src="campus.jpg">
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+© 2026 De Verde University. All rights reserved.
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
